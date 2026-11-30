@@ -1,59 +1,55 @@
 // ============================================
-// Инициализация при загрузке DOM (ЛР №12, 13)
+// Инициализация при загрузке DOM
 // ============================================
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     initCanvas();
     initLessons();
     initVocabulary();
     initContactForm();
     initReviews();
+    initSchedule();
 });
 
 // ============================================
-// ЛР №10 — Canvas: диаграмма результатов
+// Canvas: диаграмма результатов
 // ============================================
 function initCanvas() {
     const canvas = document.getElementById('statsCanvas');
     if (!canvas) return;
-    
+
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
-    // Градиентный фон
+
     const gradient = ctx.createLinearGradient(0, 0, canvas.width, 0);
     gradient.addColorStop(0, '#f5f7fa');
     gradient.addColorStop(1, '#e0e7ef');
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    
-    // Данные: средний балл по темам
+
     const topics = ['Simple', 'Continuous', 'Perfect', 'Passive', 'Conditionals'];
     const scores = [82, 75, 68, 88, 71];
     const barWidth = 80;
     const startX = 60;
     const maxHeight = 180;
-    
-    // Столбцы
+
     for (let i = 0; i < scores.length; i++) {
         const height = (scores[i] / 100) * maxHeight;
         const x = startX + i * (barWidth + 20);
         const y = canvas.height - height - 50;
-        
+
         const barGradient = ctx.createLinearGradient(x, y, x, y + height);
         barGradient.addColorStop(0, '#3498db');
         barGradient.addColorStop(1, '#2980b9');
         ctx.fillStyle = barGradient;
         ctx.fillRect(x, y, barWidth, height);
-        
-        // Подписи
+
         ctx.fillStyle = '#333';
         ctx.font = '12px Arial';
         ctx.textAlign = 'center';
-        ctx.fillText(topics[i], x + barWidth/2, canvas.height - 25);
-        ctx.fillText(scores[i], x + barWidth/2, y - 5);
+        ctx.fillText(topics[i], x + barWidth / 2, canvas.height - 25);
+        ctx.fillText(scores[i], x + barWidth / 2, y - 5);
     }
-    
-    // Заголовок
+
     ctx.font = 'bold 16px Arial';
     ctx.fillStyle = '#2c3e50';
     ctx.textAlign = 'left';
@@ -64,29 +60,19 @@ function initCanvas() {
 }
 
 // ============================================
-// ЛР №12, 13, 14 — Уроки: фильтры, поиск, модалка
+// Уроки: фильтры, поиск, модалка
 // ============================================
 const lessons = [
-    { id: 1, class: '5', topic: 'My Family', grammar: 'Present Simple', 
-      desc: 'Знакомство с темой "Семья". Изучаем лексику и Present Simple.' },
-    { id: 2, class: '5', topic: 'Animals', grammar: 'Plurals', 
-      desc: 'Животные и множественное число существительных.' },
-    { id: 3, class: '6', topic: 'Daily Routine', grammar: 'Present Simple vs Continuous', 
-      desc: 'Распорядок дня. Сравнение Present Simple и Continuous.' },
-    { id: 4, class: '7', topic: 'Travelling', grammar: 'Past Continuous', 
-      desc: 'Путешествия. Past Continuous для описаний в прошлом.' },
-    { id: 5, class: '7', topic: 'Famous People', grammar: 'Past Simple', 
-      desc: 'Известные люди. Биографии в Past Simple.' },
-    { id: 6, class: '8', topic: 'Mass Media', grammar: 'Passive Voice', 
-      desc: 'СМИ. Страдательный залог во всех временах.' },
-    { id: 7, class: '9', topic: 'Ecology', grammar: 'Conditionals', 
-      desc: 'Экология. Условные предложения 1, 2, 3 типа.' },
-    { id: 8, class: '9', topic: 'Science', grammar: 'Reported Speech', 
-      desc: 'Наука. Косвенная речь.' },
-    { id: 9, class: '10', topic: 'Global Issues', grammar: 'Advanced Grammar', 
-      desc: 'Глобальные проблемы. Продвинутая грамматика.' },
-    { id: 10, class: '11', topic: 'Future Careers', grammar: 'Essay Writing', 
-      desc: 'Будущие профессии. Подготовка к ЕГЭ, написание эссе.' }
+    { id: 1, class: '5', topic: 'My Family', grammar: 'Present Simple', desc: 'Знакомство с темой "Семья".' },
+    { id: 2, class: '5', topic: 'Animals', grammar: 'Plurals', desc: 'Животные и множественное число.' },
+    { id: 3, class: '6', topic: 'Daily Routine', grammar: 'Present Simple vs Continuous', desc: 'Распорядок дня.' },
+    { id: 4, class: '7', topic: 'Travelling', grammar: 'Past Continuous', desc: 'Путешествия.' },
+    { id: 5, class: '7', topic: 'Famous People', grammar: 'Past Simple', desc: 'Известные люди.' },
+    { id: 6, class: '8', topic: 'Mass Media', grammar: 'Passive Voice', desc: 'СМИ. Страдательный залог.' },
+    { id: 7, class: '9', topic: 'Ecology', grammar: 'Conditionals', desc: 'Экология. Условные предложения.' },
+    { id: 8, class: '9', topic: 'Science', grammar: 'Reported Speech', desc: 'Наука. Косвенная речь.' },
+    { id: 9, class: '10', topic: 'Global Issues', grammar: 'Advanced Grammar', desc: 'Глобальные проблемы.' },
+    { id: 10, class: '11', topic: 'Future Careers', grammar: 'Essay Writing', desc: 'Будущие профессии.' }
 ];
 
 let visibleLessons = 6;
@@ -94,17 +80,17 @@ let visibleLessons = 6;
 function initLessons() {
     const grid = document.getElementById('lessonsGrid');
     if (!grid) return;
-    
+
     renderLessons();
-    
-    // Фильтр по классу
-    document.getElementById('classFilter').addEventListener('change', renderLessons);
-    // Живой поиск
-    document.getElementById('searchInput').addEventListener('input', renderLessons);
-    // Кнопка "Показать ещё"
+
+    const classFilter = document.getElementById('classFilter');
+    const searchInput = document.getElementById('searchInput');
     const loadBtn = document.getElementById('loadMoreBtn');
+
+    if (classFilter) classFilter.addEventListener('change', renderLessons);
+    if (searchInput) searchInput.addEventListener('input', renderLessons);
     if (loadBtn) {
-        loadBtn.addEventListener('click', function() {
+        loadBtn.addEventListener('click', function () {
             showNotification('Загрузка дополнительных уроков...');
             setTimeout(() => {
                 visibleLessons += 4;
@@ -116,20 +102,24 @@ function initLessons() {
 
 function renderLessons() {
     const grid = document.getElementById('lessonsGrid');
+    const classFilter = document.getElementById('classFilter');
+    const searchInput = document.getElementById('searchInput');
+    const counter = document.getElementById('lessonCounter');
+
     if (!grid) return;
-    
-    const classFilter = document.getElementById('classFilter').value;
-    const searchQuery = document.getElementById('searchInput').value.toLowerCase();
-    
+
+    const classVal = classFilter ? classFilter.value : 'all';
+    const searchVal = searchInput ? searchInput.value.toLowerCase() : '';
+
     const filtered = lessons.filter(lesson => {
-        const classMatch = classFilter === 'all' || lesson.class === classFilter;
-        const searchMatch = lesson.topic.toLowerCase().includes(searchQuery) ||
-                           lesson.grammar.toLowerCase().includes(searchQuery);
+        const classMatch = classVal === 'all' || lesson.class === classVal;
+        const searchMatch = lesson.topic.toLowerCase().includes(searchVal) ||
+            lesson.grammar.toLowerCase().includes(searchVal);
         return classMatch && searchMatch;
     });
-    
+
     const shown = filtered.slice(0, visibleLessons);
-    
+
     grid.innerHTML = '';
     shown.forEach(lesson => {
         const card = document.createElement('div');
@@ -146,29 +136,30 @@ function renderLessons() {
         });
         grid.appendChild(card);
     });
-    
-    document.getElementById('lessonCounter').textContent = 
-        `Найдено: ${filtered.length} уроков`;
+
+    if (counter) counter.textContent = `Найдено: ${filtered.length} уроков`;
 }
 
 function openLessonModal(lesson) {
+    const modal = document.getElementById('lessonModal');
+    if (!modal) return;
+
     document.getElementById('modalTitle').textContent = lesson.topic;
     document.getElementById('modalClass').textContent = `Класс: ${lesson.class}`;
     document.getElementById('modalTopic').textContent = `Грамматика: ${lesson.grammar}`;
     document.getElementById('modalDescription').textContent = lesson.desc;
-    document.getElementById('lessonModal').style.display = 'block';
+    modal.style.display = 'block';
 }
 
-// Закрытие модалки
-document.addEventListener('click', function(e) {
+document.addEventListener('click', function (e) {
     const modal = document.getElementById('lessonModal');
-    if (e.target.classList.contains('close') || e.target === modal) {
+    if (modal && (e.target.classList.contains('close') || e.target === modal)) {
         modal.style.display = 'none';
     }
 });
 
 // ============================================
-// ЛР №13 — Лексика + localStorage
+// Лексика + localStorage
 // ============================================
 const vocabulary = [
     { en: 'mother', ru: 'мама', trans: '[ˈmʌðə]', audio: 'audio/mother.mp3' },
@@ -182,9 +173,9 @@ const vocabulary = [
 function initVocabulary() {
     const list = document.getElementById('wordList');
     if (!list) return;
-    
+
     const myDict = JSON.parse(localStorage.getItem('my_dictionary') || '[]');
-    
+
     list.innerHTML = '';
     vocabulary.forEach(word => {
         const isFavorite = myDict.includes(word.en);
@@ -197,29 +188,25 @@ function initVocabulary() {
                 </audio>
                 <strong>${word.en}</strong> ${word.trans} — ${word.ru}
             </div>
-            <span class="star ${isFavorite ? 'active' : ''}" 
-                  data-word="${word.en}">⭐</span>
+            <span class="star ${isFavorite ? 'active' : ''}" data-word="${word.en}">⭐</span>
         `;
         list.appendChild(item);
     });
-    
-    // Обработчик звёздочек
+
     document.querySelectorAll('.star').forEach(star => {
-        star.addEventListener('click', function() {
+        star.addEventListener('click', function () {
             const word = this.dataset.word;
             toggleWordInDict(word);
             this.classList.toggle('active');
-            showNotification(`Слово "${word}" ${this.classList.contains('active') ? 
-                'добавлено в' : 'удалено из'} словарь!`);
+            showNotification(`Слово "${word}" ${this.classList.contains('active') ? 'добавлено в' : 'удалено из'} словарь!`);
         });
     });
-    
+
     renderMyDictionary();
-    
-    // Кнопка очистки
+
     const clearBtn = document.getElementById('clearDictBtn');
     if (clearBtn) {
-        clearBtn.addEventListener('click', function() {
+        clearBtn.addEventListener('click', function () {
             localStorage.removeItem('my_dictionary');
             initVocabulary();
             showNotification('Словарь очищен');
@@ -250,26 +237,26 @@ function renderMyDictionary() {
 }
 
 // ============================================
-// ЛР №5 — Форма контактов
+// Форма контактов
 // ============================================
 function initContactForm() {
     const form = document.getElementById('contactForm');
     if (!form) return;
-    
-    form.addEventListener('submit', function(e) {
-        // НЕ отменяем отправку — пусть mailto работает
+
+    form.addEventListener('submit', function (e) {
         showNotification('✅ Сейчас откроется ваш почтовый клиент');
     });
 }
+
 // ============================================
-// ЛР №16 — Отзывы через jQuery + localStorage
+// Отзывы через jQuery + localStorage
 // ============================================
 function initReviews() {
-    if (typeof $ === 'undefined') return; // jQuery не загружен
-    
-    $(document).ready(function() {
+    if (typeof $ === 'undefined') return;
+
+    $(document).ready(function () {
         let reviews = JSON.parse(localStorage.getItem('teacher_reviews') || '[]');
-        
+
         function displayReviews() {
             $('#reviewsList').empty();
             if (reviews.length === 0) {
@@ -286,8 +273,8 @@ function initReviews() {
                 `);
             });
         }
-        
-        $('#reviewForm').submit(function(e) {
+
+        $('#reviewForm').submit(function (e) {
             e.preventDefault();
             const newReview = {
                 name: $('#reviewName').val(),
@@ -300,20 +287,29 @@ function initReviews() {
             this.reset();
             showNotification('Спасибо за отзыв!');
         });
-        
+
         displayReviews();
     });
 }
 
+function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 // ============================================
-// Уведомления (ЛР №14)
+// Уведомления (ЕДИНСТВЕННОЕ определение)
 // ============================================
 function showNotification(message) {
     const notification = document.createElement('div');
     notification.className = 'notification';
     notification.textContent = message;
     document.body.appendChild(notification);
-        
+
     setTimeout(() => notification.classList.add('show'), 10);
     setTimeout(() => {
         notification.classList.remove('show');
@@ -321,57 +317,33 @@ function showNotification(message) {
     }, 2500);
 }
 
-// Экранирование HTML (защита от XSS)
-function escapeHtml(str) {
-    if (!str) return '';
-    return str.replace(/&/g, '&amp;')
-              .replace(/</g, '&lt;')
-              .replace(/>/g, '&gt;')
-              .replace(/"/g, '&quot;')
-              .replace(/'/g, '&#39;');
-}
-
 // ============================================
-// Расписание занятий (schedule.html) - ДВЕ ТАБЛИЦЫ
+// Динамическая инициализация расписания
 // ============================================
 function initSchedule() {
     const scheduleBody1 = document.getElementById('scheduleBody1');
     const scheduleBody2 = document.getElementById('scheduleBody2');
     if (!scheduleBody1 || !scheduleBody2) return;
-    
-    // Временные слоты
+
+    // Временные слоты для первой таблицы
     const timeSlots1 = [
-        '08:15 - 08:55',
-        '09:40 - 10:20',
-        '10:30 - 11:10',
-        '11:30 - 12:10',
-        '12:25 - 13:05',
-        '13:15 - 13:55',
-        '14:05 - 14:45',
-        '14:55 - 15:35',
-        '16:00 - 16:45',
-        '17:00 - 17:45',
-        '18:00 - 18:45',
-        '19:00 - 19:45'
+        '08:15 - 08:55', '09:40 - 10:20', '10:30 - 11:10',
+        '11:30 - 12:10', '12:25 - 13:05', '13:15 - 13:55',
+        '14:05 - 14:45', '14:55 - 15:35', '16:00 - 16:45',
+        '17:00 - 17:45', '18:00 - 18:45', '19:00 - 19:45'
     ];
+
+    // Временные слоты для второй таблицы
     const timeSlots2 = [
-        '09:00 - 09:45',
-        '09:55 - 10:40',
-        '11:00 - 11:45',
-        '12:00 - 12:45',
-        '12:55 - 13:40',
-        '13:50 - 14:35',
-        '14:45 - 15:30',
-        '16:00 - 16:45',
-        '17:00 - 17:45',
-        '18:00 - 18:45',
-        '19:00 - 19:45'
+        '09:00 - 09:45', '09:55 - 10:40', '11:00 - 11:45',
+        '12:00 - 12:45', '12:55 - 13:40', '13:50 - 14:35',
+        '14:45 - 15:30', '16:00 - 16:45', '17:00 - 17:45',
+        '18:00 - 18:45', '19:00 - 19:45'
     ];
-    
-    // Данные о занятых слотах
-    // Индексы дней: 0=Пн, 1=Вт, 2=Ср, 3=Чт, 4=Пт, 5=Сб, 6=Вс
+
+    // Данные о занятиях (индексы дней: 0=Пн, 1=Вт, 2=Ср, 3=Чт, 4=Пт)
     const schedule = {
-         0: { // Понедельник
+        0: { // Понедельник
             0: { class: 'ВД', topic: 'Разговоры о важном' },
             1: { class: 'Герасимов', topic: 'Надомник' },
             2: { class: 'Герасимов', topic: 'Надомник' },
@@ -414,129 +386,130 @@ function initSchedule() {
             4: { class: '6В', topic: '' },
             6: { class: 'Бедлинский', topic: 'Надомник' },
             7: { class: 'Бедлинский', topic: 'Надомник' }
-        },
-        5: { // Суббота
-            // Все слоты свободны или перерыв
-        },
-        6: { // Воскресенье - выходной
-            // Все слоты свободны или перерыв
-	}
+        }
     };
-    
+
     // Перерывы
     const breaks = {
-        0: [3],
-        1: [0, 7],
-        4: [0, 2, 5]
+        0: [3],      // Понедельник: перерыв на 4-м слоте
+        1: [0, 7],   // Вторник
+        4: [0, 2, 5] // Пятница
     };
-    
+
     // Функция генерации таблицы
-    function buildTable(tbody, days, time) {
+    function buildTable(tbody, days, times) {
         tbody.innerHTML = '';
-        
-        time.forEach((time1, slotIndex) => {
+
+        times.forEach((timeStr, slotIndex) => {
             const row = document.createElement('tr');
-            
+
             // Колонка времени
             const timeCell = document.createElement('td');
             timeCell.className = 'time-col';
-            timeCell.textContent = time1;
+            timeCell.textContent = timeStr;
             row.appendChild(timeCell);
-            
+
             // Колонки дней
             days.forEach(dayIndex => {
                 const cell = document.createElement('td');
-                const dayNames = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
-                
-                // Проверяем, есть ли занятие
+                const fullDays = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
+
                 if (schedule[dayIndex] && schedule[dayIndex][slotIndex]) {
                     cell.className = 'slot-busy';
                     const lesson = schedule[dayIndex][slotIndex];
                     cell.innerHTML = `
-                        <span class="lesson-class">${lesson.class}</span>
-                        <span class="lesson-topic">${lesson.topic}</span>
-                    `;
-                }
-                // Проверяем, есть ли перерыв
-                else if (breaks[dayIndex] && breaks[dayIndex].includes(slotIndex)) {
+                        <span class="lesson-info">
+                            <span class="lesson-class">${lesson.class}</span>
+                            ${lesson.topic ? `<span class="lesson-topic">${lesson.topic}</span>` : ''}
+                        </span>`;
+                } else if (breaks[dayIndex] && breaks[dayIndex].includes(slotIndex)) {
                     cell.className = 'slot-break';
                     cell.textContent = 'Перерыв';
-                }
-                // Свободный слот
-                else {
+                } else {
                     cell.className = 'slot-free';
                     cell.textContent = 'Свободно';
-                    cell.dataset.day = dayNames[dayIndex];
-                    cell.dataset.fullDay = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'][dayIndex];
-                    cell.dataset.time1 = time1;
-                    
-                    // Обработчик клика
-                    cell.addEventListener('click', function() {
-                        openBookingModal(this.dataset.fullDay, this.dataset.time1);
+                    cell.dataset.day = fullDays[dayIndex];
+                    cell.dataset.time = timeStr;
+                    cell.addEventListener('click', function () {
+                        openBookingModal(this.dataset.day, this.dataset.time);
                     });
                 }
-                
+
                 row.appendChild(cell);
             });
-            
+
             tbody.appendChild(row);
         });
     }
-    
-    // Генерируем первую таблицу: Понедельник (0) и Четверг (3)
+
+    // Генерируем таблицы
     buildTable(scheduleBody1, [0, 3, 5, 6], timeSlots1);
-    
-    // Генерируем вторую таблицу: Вторник (1), Среда (2), Пятница (4)
     buildTable(scheduleBody2, [1, 2, 4], timeSlots2);
-    
-    // Модальное окно
+
+    // Настройка модального окна
+    setupBookingModal();
+}
+
+// Открытие модального окна
+function openBookingModal(day, time) {
     const modal = document.getElementById('bookingModal');
+    const info = document.getElementById('bookingInfo');
+    if (!modal || !info) return;
+
+    info.innerHTML = `<strong>День:</strong> ${day}<br><strong>Время:</strong> ${time}`;
+    modal.style.display = 'block';
+}
+
+// Настройка модального окна и формы
+function setupBookingModal() {
+    const modal = document.getElementById('bookingModal');
+    if (!modal) return;
+
+    // Закрытие по крестику
     const closeBtn = modal.querySelector('.close');
-    
-    closeBtn.addEventListener('click', () => {
-        modal.style.display = 'none';
-    });
-    
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+    }
+
+    // Закрытие по клику вне окна
     window.addEventListener('click', (e) => {
         if (e.target === modal) {
             modal.style.display = 'none';
         }
     });
-    
-    // Обработка формы записи
+
+    // Обработка отправки формы
     const bookingForm = document.getElementById('bookingForm');
-    bookingForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const formData = new FormData(this);
-        const bookingInfo = document.getElementById('bookingInfo').textContent;
-        
-        // Сохраняем в localStorage
-        let bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
-        bookings.push({
-            parent: formData.get('parentName'),
-            student: formData.get('studentName'),
-            class: formData.get('studentClass'),
-            phone: formData.get('phone'),
-            comment: formData.get('comment'),
-            time: bookingInfo,
-            date: new Date().toLocaleString('ru-RU')
+    if (bookingForm) {
+        bookingForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const bookingInfo = document.getElementById('bookingInfo').textContent;
+
+            // Сохраняем в localStorage
+            let bookings = JSON.parse(localStorage.getItem('scheduleBookings') || '[]');
+            bookings.push({
+                parent: formData.get('parentName'),
+                student: formData.get('studentName'),
+                class: formData.get('studentClass'),
+                phone: formData.get('phone'),
+                comment: formData.get('comment'),
+                info: bookingInfo,
+                date: new Date().toLocaleString('ru-RU')
+            });
+            localStorage.setItem('scheduleBookings', JSON.stringify(bookings));
+
+            showNotification('✅ Заявка на запись отправлена!');
+            modal.style.display = 'none';
+            this.reset();
         });
-        localStorage.setItem('bookings', JSON.stringify(bookings));
-        
-        showNotification('✅ Заявка на запись отправлена! Я свяжусь с вами.');
-        modal.style.display = 'none';
-        this.reset();
-    });
+    }
 }
 
-function openBookingModal(day, time) {
-    const modal = document.getElementById('bookingModal');
-    const bookingInfo = document.getElementById('bookingInfo');
-    bookingInfo.innerHTML = `<strong>День:</strong> ${day}<br><strong>Время:</strong> ${time}`;
-    modal.style.display = 'block';
-}
-// Добавляем вызов в DOMContentLoaded
-document.addEventListener('DOMContentLoaded', function() {
+// Вызов при загрузке страницы
+document.addEventListener('DOMContentLoaded', function () {
     initSchedule();
 });

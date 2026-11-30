@@ -1,4 +1,4 @@
-/* === Базовые стили (ЛР №6) === */
+/* БАЗОВЫЕ СТИЛИ */
 * {
     margin: 0;
     padding: 0;
@@ -12,7 +12,7 @@ body {
     line-height: 1.6;
 }
 
-/* === Шапка === */
+/* ШАПКА САЙТА */
 header {
     background: linear-gradient(135deg, #3498db, #2c3e50);
     color: white;
@@ -20,10 +20,10 @@ header {
     padding: 30px 20px;
 }
 
-header h1 {
-    font-size: 2.2em;
-    margin: 10px 0;
-}
+    header h1 {
+        font-size: 2.2em;
+        margin: 10px 0;
+    }
 
 .subtitle {
     font-size: 1.1em;
@@ -35,7 +35,7 @@ header h1 {
     font-style: italic;
 }
 
-/* === Навигация (ЛР №8 - Flexbox) === */
+/* НАВИГАЦИОННОЕ МЕНЮ */
 nav {
     background-color: #2c3e50;
     padding: 12px;
@@ -45,19 +45,19 @@ nav {
     gap: 10px;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    padding: 8px 16px;
-    border-radius: 4px;
-    transition: background-color 0.3s;
-}
+    nav a {
+        color: white;
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+    }
 
-nav a:hover, nav a.active {
-    background-color: #3498db;
-}
+        nav a:hover, nav a.active {
+            background-color: #3498db;
+        }
 
-/* === Основной контент === */
+/* ОСНОВНОЙ КОНТЕНТ */
 main {
     max-width: 1200px;
     margin: 20px auto;
@@ -74,26 +74,25 @@ h2 {
     margin: 25px 0 15px;
 }
 
-h2::before {
-    content: "📚 ";
-}
+    h2::before {
+        content: "📚 ";
+    }
+
+    h2::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 3px;
+        background-color: #e67e22;
+        margin-top: 5px;
+    }
 
 h3 {
     color: #34495e;
     margin: 15px 0 10px;
 }
 
-/* === Псевдоэлементы (ЛР №8) === */
-h2::after {
-    content: "";
-    display: block;
-    width: 60px;
-    height: 3px;
-    background-color: #e67e22;
-    margin-top: 5px;
-}
-
-/* === Приветствие === */
+/* БЛОК ПРИВЕТСТВИЯ */
 .welcome {
     background-color: #ecf0f1;
     padding: 20px;
@@ -101,78 +100,15 @@ h2::after {
     border-left: 5px solid #3498db;
 }
 
-/* === Анонсы — Flexbox (ЛР №8) === */
-.new-items {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin: 20px 0;
-}
-
-.announcement-card {
-    flex: 1;
-    min-width: 220px;
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 15px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.announcement-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-}
-
-/* Класс для выделения (ЛР №8) */
-.highlight {
-    background-color: #fff3cd;
-    border-left: 4px solid #ffc107;
-}
-
-/* === Таблицы (ЛР №3, 6) === */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 15px 0;
-    background: white;
-}
-
-th, td {
-    border: 1px solid #ddd;
-    padding: 12px;
-    text-align: left;
-}
-
-th {
-    background-color: #3498db;
-    color: white;
-}
-
-tr:nth-child(even) {
-    background-color: #f9f9f9;
-}
-
-tr:hover {
-    background-color: #e8f4f8;
-}
-
-caption {
-    font-weight: bold;
-    margin-bottom: 10px;
-    color: #2c3e50;
-}
-
-/* === Списки === */
+/* СПИСКИ */
 ul, ol {
     margin: 10px 0 10px 30px;
 }
 
-ul li {
-    list-style-type: square;
-    margin: 5px 0;
-}
+    ul li {
+        list-style-type: square;
+        margin: 5px 0;
+    }
 
 dl dt {
     font-weight: bold;
@@ -185,136 +121,7 @@ dl dd {
     color: #555;
 }
 
-/* === Медиа-секции (ЛР №9) === */
-.media-section {
-    margin: 20px 0;
-    padding: 15px;
-    background: #ecf0f1;
-    border-radius: 8px;
-}
-
-.audio-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin: 10px 0;
-    padding: 10px;
-    background: white;
-    border-radius: 6px;
-}
-
-/* === Фильтры (ЛР №12) === */
-.filters {
-    background: #ecf0f1;
-    padding: 15px;
-    border-radius: 8px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.filters label {
-    font-weight: bold;
-}
-
-/* === Сетка уроков — Grid (ЛР №8) === */
-.catalog-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 20px;
-    margin: 20px 0;
-}
-
-.lesson-card {
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 15px;
-    background: white;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    transition: transform 0.3s;
-    cursor: pointer;
-}
-
-.lesson-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-}
-
-.lesson-card h3 {
-    color: #3498db;
-    margin-bottom: 8px;
-}
-
-.lesson-card .class-badge {
-    display: inline-block;
-    background: #3498db;
-    color: white;
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-size: 0.85em;
-    margin-bottom: 8px;
-}
-
-/* === Формы (ЛР №5, 7) === */
-.contact-form {
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-.form-group {
-    margin-bottom: 15px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
-    color: #2c3e50;
-}
-
-input[type="text"],
-input[type="email"],
-input[type="tel"],
-input[type="number"],
-textarea,
-select {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 14px;
-    transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-input:focus, textarea:focus, select:focus {
-    border-color: #3498db;
-    outline: none;
-    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
-}
-
-.radio-group {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.radio-group label {
-    font-weight: normal;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.form-buttons {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-/* === Кнопки (ЛР №7) === */
+/* КНОПКИ */
 .btn-primary,
 input[type="submit"],
 input[type="reset"],
@@ -329,136 +136,23 @@ button {
     transition: background-color 0.3s;
 }
 
-.btn-primary:hover,
-input[type="submit"]:hover,
-button:hover {
-    background-color: #2980b9;
-}
+    .btn-primary:hover,
+    input[type="submit"]:hover,
+    button:hover {
+        background-color: #2980b9;
+    }
 
 .btn-secondary,
 input[type="reset"] {
     background-color: #95a5a6;
 }
 
-.btn-secondary:hover,
-input[type="reset"]:hover {
-    background-color: #7f8c8d;
-}
+    .btn-secondary:hover,
+    input[type="reset"]:hover {
+        background-color: #7f8c8d;
+    }
 
-/* === Модальное окно (ЛР №14) === */
-.modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0,0,0,0.6);
-    z-index: 1000;
-}
-
-.modal-content {
-    background: white;
-    margin: 10% auto;
-    padding: 25px;
-    width: 90%;
-    max-width: 500px;
-    border-radius: 8px;
-    position: relative;
-}
-
-.close {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    font-size: 28px;
-    cursor: pointer;
-    color: #999;
-}
-
-.close:hover {
-    color: #333;
-}
-
-/* === Уведомления (ЛР №14) === */
-.notification {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    background: #27ae60;
-    color: white;
-    padding: 15px 25px;
-    border-radius: 6px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    z-index: 2000;
-    opacity: 0;
-    transform: translateX(100%);
-    transition: opacity 0.3s, transform 0.3s;
-}
-
-.notification.show {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-/* === Словарь (ЛР №13) === */
-.word-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px;
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    margin: 8px 0;
-}
-
-.word-item .star {
-    cursor: pointer;
-    font-size: 20px;
-    color: #ddd;
-    transition: color 0.3s;
-}
-
-.word-item .star.active {
-    color: #f1c40f;
-}
-
-.my-dictionary {
-    background: #fff9e6;
-    padding: 15px;
-    border-radius: 8px;
-    min-height: 60px;
-    border: 2px dashed #f1c40f;
-}
-
-/* === Отзывы === */
-.review-item {
-    background: #ecf0f1;
-    padding: 12px;
-    border-radius: 6px;
-    margin: 10px 0;
-    border-left: 4px solid #3498db;
-}
-
-.review-item strong {
-    color: #2c3e50;
-}
-
-.review-item small {
-    color: #7f8c8d;
-    display: block;
-    margin-top: 5px;
-}
-
-.review-form {
-    margin-top: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-/* === Подвал === */
+/* ПОДВАЛ САЙТА */
 footer {
     background-color: #2c3e50;
     color: white;
@@ -467,247 +161,16 @@ footer {
     margin-top: 30px;
 }
 
-footer a {
-    color: #3498db;
-    text-decoration: none;
-}
-
-footer a:hover {
-    text-decoration: underline;
-}
-
-/* === Адаптивность (ЛР №8) === */
-@media (max-width: 768px) {
-    header h1 { font-size: 1.6em; }
-    nav { flex-direction: column; align-items: stretch; }
-    nav a { text-align: center; }
-    .catalog-grid { grid-template-columns: repeat(2, 1fr); }
-    .filters { flex-direction: column; align-items: stretch; }
-}
-
-@media (max-width: 480px) {
-    .catalog-grid { grid-template-columns: 1fr; }
-    .form-buttons { flex-direction: column; }
-}
-
-/* === Секции расписания === */
-.schedule-section {
-    margin: 30px 0;
-    padding: 20px;
-    background: #f9f9f9;
-    border-radius: 8px;
-    border-left: 5px solid #3498db;
-}
-
-.schedule-section:nth-of-type(2) {
-    border-left-color: #e67e22;
-}
-
-/* === Легенда === */
-.legend {
-    background: #ecf0f1;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-}
-
-.legend-items {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin-top: 10px;
-}
-
-.legend-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.legend-color {
-    display: inline-block;
-    width: 20px;
-    height: 20px;
-    border-radius: 4px;
-    border: 1px solid #ddd;
-}
-
-.legend-color.free {
-    background-color: #27ae60;
-}
-
-.legend-color.busy {
-    background-color: #95a5a6;
-}
-
-.legend-color.break {
-    background-color: #f39c12;
-}
-
-/* === Обёртка таблицы === */
-.schedule-wrapper {
-    overflow-x: auto;
-    margin: 20px 0;
-}
-
-/* === Таблица расписания === */
-.schedule-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 500px;
-    background: white;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-.schedule-table th,
-.schedule-table td {
-    border: 1px solid #ddd;
-    padding: 15px 10px;
-    text-align: center;
-    vertical-align: middle;
-    font-size: 14px;
-}
-
-.schedule-table th {
-    background-color: #3498db;
-    color: white;
-    font-weight: bold;
-    padding: 15px 10px;
-}
-
-/* Для второй таблицы — другой цвет заголовка */
-#scheduleTable2 th {
-    background-color: #e67e22;
-}
-
-.schedule-table .time-col {
-    width: 120px;
-    background-color: #2c3e50;
-    color: white;
-    font-weight: bold;
-}
-
-/* === Ячейки расписания === */
-.schedule-table td.slot-free {
-    background-color: #d5f4e6;
-    cursor: pointer;
-    transition: background-color 0.3s, transform 0.2s;
-}
-
-.schedule-table td.slot-free:hover {
-    background-color: #27ae60;
-    color: white;
-    transform: scale(1.02);
-}
-
-.schedule-table td.slot-busy {
-    background-color: #ecf0f1;
-    color: #7f8c8d;
-    cursor: not-allowed;
-}
-
-.schedule-table td.slot-break {
-    background-color: #fff3cd;
-    color: #856404;
-    font-style: italic;
-}
-
-.schedule-table td.slot-busy .lesson-info {
-    font-size: 12px;
-    line-height: 1.4;
-}
-
-.schedule-table td.slot-busy .lesson-class {
-    font-weight: bold;
-    color: #2c3e50;
-    display: block;
-}
-
-.schedule-table td.slot-busy .lesson-topic {
-    font-size: 11px;
-    color: #555;
-    display: block;
-    margin-top: 3px;
-}
-
-/* === Информация о расписании === */
-.schedule-info {
-    background: #e8f4f8;
-    padding: 20px;
-    border-radius: 8px;
-    margin-top: 20px;
-    border-left: 4px solid #3498db;
-}
-
-.schedule-info ul {
-    margin: 10px 0 0 20px;
-}
-
-.schedule-info li {
-    margin: 8px 0;
-}
-
-/* === Адаптивность === */
-@media (max-width: 768px) {
-    .schedule-table th,
-    .schedule-table td {
-        padding: 10px 5px;
-        font-size: 12px;
+    footer a {
+        color: #3498db;
+        text-decoration: none;
     }
-    
-    .schedule-table .time-col {
-        width: 80px;
-    }
-    
-    .legend-items {
-        flex-direction: column;
-        gap: 10px;
-    }
-}
-/* === Виджет ВКонтакте === */
-.vk-section {
-    margin: 30px 0;
-    padding: 20px;
-    background: #f9f9f9;
-    border-radius: 8px;
-}
 
-.vk-widget-wrapper {
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    margin: 20px 0;
-    overflow: hidden;
-}
+        footer a:hover {
+            text-decoration: underline;
+        }
 
-/* Принудительно задаём высоту iframe виджета */
-.vk-widget-wrapper iframe {
-    height: 800px !important;
-    min-height: 800px !important;
-    width: 100% !important;
-    border: none;
-}
-
-/* Адаптивность для мобильных */
-@media (max-width: 768px) {
-    .vk-widget-wrapper iframe {
-        height: 600px !important;
-    }
-}
-/* Принудительная высота для виджета ВК */
-.vk-widget-wrapper {
-    overflow: visible !important; /* Разрешаем контенту выходить за границы, если нужно */
-}
-
-.vk-widget-wrapper iframe {
-    height: 800px !important;
-    min-height: 800px !important;
-    max-height: none !important;
-    border: none;
-    display: block;
-}
-/* === Расписание класса === */
+/* РАСПИСАНИЕ УРОКОВ */
 .schedule-section {
     margin: 30px 0;
     padding: 20px;
@@ -729,35 +192,120 @@ footer a:hover {
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-.schedule-table th,
-.schedule-table td {
-    border: 1px solid #ddd;
-    padding: 12px 10px;
-    text-align: center;
-    vertical-align: middle;
-    font-size: 14px;
-}
+    .schedule-table th,
+    .schedule-table td {
+        border: 1px solid #ddd;
+        padding: 12px 10px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
 
-.schedule-table th {
-    background-color: #3498db;
-    color: white;
-    font-weight: bold;
-    padding: 15px 10px;
-}
+    .schedule-table th {
+        background-color: #3498db;
+        color: white;
+        font-weight: 500;
+        padding: 15px 10px;
+    }
 
-.schedule-table .time-col {
-    width: 80px;
-    background-color: #2c3e50;
-    color: white;
-    font-weight: bold;
-}
+    .schedule-table .time-col {
+        width: 80px;
+        background-color: #2c3e50;
+        color: white;
+        font-weight: bold;
+    }
 
-.schedule-table td {
-    background-color: white;
-}
+    .schedule-table .sub-header {
+        background-color: #5dade2;
+        color: white;
+        font-size: 13px;
+        padding: 8px;
+        width: 120px;
+    }
 
+    .schedule-table .cabinet-header {
+        background-color: #27ae60;
+        color: white;
+        font-size: 13px;
+        padding: 8px;
+        width: 60px;
+        text-align: center;
+    }
 
-/* === Темы классных часов === */
+    /* Ячейки расписания: базовые цвета */
+    .schedule-table td:nth-child(1) {
+        background-color: #2c3e50;
+        color: white;
+        font-weight: 500;
+        text-align: center;
+    }
+
+    .schedule-table td:nth-child(2),
+    .schedule-table td:nth-child(4),
+    .schedule-table td:nth-child(6),
+    .schedule-table td:nth-child(8),
+    .schedule-table td:nth-child(10) {
+        background-color: #ffffff;
+        color: #2c3e50;
+        font-weight: 500;
+    }
+
+    .schedule-table td:nth-child(3),
+    .schedule-table td:nth-child(5),
+    .schedule-table td:nth-child(7),
+    .schedule-table td:nth-child(9),
+    .schedule-table td:nth-child(11) {
+        background-color: #f0faf4;
+        color: #27ae60;
+        font-weight: 500;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    /* Свободные слоты — СВЕРХУ всех правил (имеют приоритет) */
+    .schedule-table td.slot-free {
+        background-color: #d5f4e6 !important;
+        color: #27ae60 !important;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .schedule-table td.slot-free:hover {
+            background-color: #27ae60 !important;
+            color: #ffffff !important;
+            transform: scale(1.03);
+            box-shadow: 0 4px 10px rgba(39, 174, 96, 0.4);
+            z-index: 10;
+            position: relative;
+        }
+
+    /* Занятые слоты */
+    .schedule-table td.slot-busy {
+        background-color: #ecf0f1 !important;
+        color: #2c3e50;
+        cursor: not-allowed;
+    }
+
+    /* Перерыв */
+    .schedule-table td.slot-break {
+        background-color: #fff3cd !important;
+        color: #856404;
+        font-style: italic;
+    }
+
+    .schedule-table td.slot-busy .lesson-info {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .schedule-table td.slot-busy .lesson-class {
+        font-weight: bold;
+        color: #2c3e50;
+        display: block;
+    }
+
+/* ТЕМЫ КЛАССНЫХ ЧАСОВ */
 .classroom-topics {
     margin: 30px 0;
     padding: 20px;
@@ -782,10 +330,10 @@ footer a:hover {
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.topic-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
-}
+    .topic-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    }
 
 .topic-number {
     display: inline-block;
@@ -819,7 +367,7 @@ footer a:hover {
     line-height: 1.5;
 }
 
-/* === Видео классных часов === */
+/* ВИДЕО КЛАССНЫХ ЧАСОВ */
 .classroom-videos {
     margin: 30px 0;
     padding: 20px;
@@ -843,14 +391,31 @@ footer a:hover {
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.video-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    .video-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    }
+
+.video-wrapper {
+    width: 100%;
+    background: #000;
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
 }
+
+    .video-wrapper video,
+    .video-wrapper iframe {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        border: none;
+    }
 
 .video-placeholder {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    height: 180px;
+    aspect-ratio: 16 / 9;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -887,7 +452,17 @@ footer a:hover {
     line-height: 1.5;
 }
 
-/* === Кружки и секции === */
+.video-actions {
+    padding: 10px 15px 15px;
+}
+
+    .video-actions .file-link {
+        margin: 0;
+        font-size: 13px;
+        text-align: center;
+    }
+
+/* КРУЖКИ И СЕКЦИИ */
 .classroom-clubs {
     margin: 30px 0;
     padding: 20px;
@@ -912,10 +487,10 @@ footer a:hover {
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.club-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
-}
+    .club-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    }
 
 .club-icon {
     font-size: 48px;
@@ -949,25 +524,11 @@ footer a:hover {
     font-size: 14px;
 }
 
-.club-link:hover {
-    text-decoration: underline;
-}
+    .club-link:hover {
+        text-decoration: underline;
+    }
 
-/* === Адаптивность === */
-@media (max-width: 768px) {
-    .topics-grid,
-    .videos-grid,
-    .clubs-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .schedule-table th,
-    .schedule-table td {
-        padding: 8px 5px;
-        font-size: 12px;
-    }
-}
-/* === Прикреплённые файлы === */
+/* ПРИКРЕПЛЁННЫЕ ФАЙЛЫ */
 .attachments {
     margin-top: 15px;
     padding-top: 15px;
@@ -997,80 +558,55 @@ footer a:hover {
         background: #d5e8f0;
         transform: translateX(5px);
     }
-/* === Стили для парных колонок расписания === */
 
-/* Заголовок дня недели */
-.schedule-table .day-header {
-    background-color: #3498db;
+/* ВИДЖЕТ ВКОНТАКТЕ */
+.vk-section {
+    margin: 30px 0;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.vk-widget-wrapper {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin: 20px 0;
+    overflow: visible;
+}
+
+    .vk-widget-wrapper iframe {
+        height: 800px !important;
+        min-height: 800px !important;
+        max-height: none !important;
+        width: 100% !important;
+        border: none;
+        display: block;
+    }
+
+/* Уведомления */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #27ae60;
     color: white;
-    font-weight: bold;
-    text-align: center;
-    padding: 10px;
+    padding: 15px 25px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 2000;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: opacity 0.3s, transform 0.3s;
 }
 
-/* Подзаголовок "Предмет" */
-.schedule-table .sub-header {
-    background-color: #5dade2;
-    color: white;
-    font-size: 13px;
-    padding: 8px;
-    width: 120px;
-}
+    .notification.show {
+        opacity: 1;
+        transform: translateX(0);
+    }
 
-/* Подзаголовок "Каб." */
-.schedule-table .cabinet-header {
-    background-color: #27ae60;
-    color: white;
-    font-size: 13px;
-    padding: 8px;
-    width: 60px;
-    text-align: center;
-}
-
-/* --- ТОЧНЫЕ СЕЛЕКТОРЫ ДЛЯ ЯЧЕЕК --- */
-
-/* Колонка № урока (1-я) */
-.schedule-table td:nth-child(1) {
-    background-color: #2c3e50; /* Темный фон как у заголовка */
-    color: white;
-    font-weight: bold;
-    text-align: center;
-}
-
-/* Колонки предметов (2, 4, 6, 8, 10) */
-.schedule-table td:nth-child(2),
-.schedule-table td:nth-child(4),
-.schedule-table td:nth-child(6),
-.schedule-table td:nth-child(8),
-.schedule-table td:nth-child(10) {
-    background-color: #ffffff; /* Белый фон для предметов */
-    color: #2c3e50;
-    font-weight: 500;
-}
-
-/* Колонки кабинетов (3, 5, 7, 9, 11) */
-.schedule-table td:nth-child(3),
-.schedule-table td:nth-child(5),
-.schedule-table td:nth-child(7),
-.schedule-table td:nth-child(9),
-.schedule-table td:nth-child(11) {
-    background-color: #f0faf4; /* Светло-зеленый фон */
-    color: #27ae60; /* Зеленый текст */
-    font-weight: bold;
-    text-align: center;
-    font-size: 14px;
-}
-
-/* Чередование строк для предметов (чтобы не было сплошной белой полосы) */
-.schedule-table tbody tr:nth-child(even) td:nth-child(2),
-.schedule-table tbody tr:nth-child(even) td:nth-child(4),
-.schedule-table tbody tr:nth-child(even) td:nth-child(6),
-.schedule-table tbody tr:nth-child(even) td:nth-child(8),
-.schedule-table tbody tr:nth-child(even) td:nth-child(10) {
-    background-color: #f8f9fa; /* Серый фон для четных строк предметов */
-}
-
-/* Адаптивность */
+/* АДАПТИВНОСТЬ */
 @media (max-width: 900px) {
     .schedule-wrapper {
         overflow-x: auto;
@@ -1079,5 +615,215 @@ footer a:hover {
 
     .schedule-table {
         min-width: 800px;
+    }
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.6em;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+        nav a {
+            text-align: center;
+        }
+
+    .topics-grid,
+    .videos-grid,
+    .clubs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+        padding: 8px 5px;
+        font-size: 12px;
+    }
+
+    .vk-widget-wrapper iframe {
+        height: 600px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-buttons {
+        flex-direction: column;
+    }
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    margin: 5% auto;
+    padding: 25px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 8px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #999;
+}
+
+    .close:hover {
+        color: #333;
+    }
+
+/* Легенда */
+.legend {
+    background: #ecf0f1;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-color {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+    .legend-color.free {
+        background-color: #d5f4e6;
+    }
+
+    .legend-color.busy {
+        background-color: #ecf0f1;
+    }
+
+    .legend-color.break {
+        background-color: #fff3cd;
+    }
+/* === ОБЩИЕ СТИЛИ ДЛЯ ВСЕХ ТАБЛИЦ (включая грамматику) === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    background: white;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #3498db;
+    color: white;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tr:hover {
+    background-color: #e8f4f8;
+}
+
+/* === СЕТКА УРОКОВ === */
+.catalog-grid,
+.lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.lesson-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+    .lesson-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    .lesson-card h3 {
+        color: #3498db;
+        margin-bottom: 8px;
+    }
+
+    .lesson-card .class-badge {
+        display: inline-block;
+        background: #3498db;
+        color: white;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-size: 0.85em;
+        margin-bottom: 8px;
+    }
+
+/* === ФИЛЬТРЫ УРОКОВ === */
+.filters {
+    background: #ecf0f1;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+    .filters label {
+        font-weight: bold;
+    }
+
+/* === АДАПТИВНОСТЬ ДЛЯ СЕТКИ УРОКОВ === */
+@media (max-width: 768px) {
+    .catalog-grid,
+    .lessons-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .catalog-grid,
+    .lessons-grid {
+        grid-template-columns: 1fr;
     }
 }
