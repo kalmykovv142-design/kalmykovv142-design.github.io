@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание занятий — English with Ms. Kalmykova</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>📅 Расписание занятий</h1>
+        <p class="subtitle">Запись на дополнительные занятия по английскому языку</p>
+    </header>
+
+    <nav>
+        <a href="index.html">🏠 Главная</a>
+        <a href="lessons.html">📚 Уроки</a>
+        <a href="grammar.html">✏️ Грамматика</a>
+        <a href="vocabulary.html">📖 Лексика</a>
+        <a href="schedule.html" class="active">📅 Расписание</a>
+        <a href="classroom.html">👨‍🏫 Классное руководство</a>
+        <a href="contacts.html">📞 Контакты</a>
+    </nav>
+
+    <main>
+        <!-- Легенда -->
+        <section class="legend">
+            <h2>Условные обозначения</h2>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <span class="legend-color free"></span>
+                    <span>Свободно — можно записаться</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color busy"></span>
+                    <span>Занято — идёт занятие</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color break"></span>
+                    <span>Перерыв</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ТАБЛИЦА 1: Понедельник и Четверг -->
+        <section class="schedule-section">
+            <h2>📌 Понедельник и Четверг</h2>
+            <p>Кликните на свободный слот, чтобы записаться на занятие.</p>
+            
+            <div class="schedule-wrapper">
+                <table class="schedule-table" id="scheduleTable1">
+                    <thead>
+                        <tr>
+                            <th class="time-col">Время</th>
+                            <th>Понедельник</th>
+                            <th>Четверг</th>
+                            <th>Суббота</th>
+                            <th>Воскресенье</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleBody1">
+                        <!-- Строки добавляются через JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ТАБЛИЦА 2: Вторник, Среда, Пятница -->
+        <section class="schedule-section">
+            <h2>📌 Вторник, Среда и Пятница</h2>
+            <p>Кликните на свободный слот, чтобы записаться на занятие.</p>
+            
+            <div class="schedule-wrapper">
+                <table class="schedule-table" id="scheduleTable2">
+                    <thead>
+                        <tr>
+                            <th class="time-col">Время</th>
+                            <th>Вторник</th>
+                            <th>Среда</th>
+                            <th>Пятница</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleBody2">
+                        <!-- Строки добавляются через JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Информация -->
+        <section class="schedule-info">
+            <h2>📌 Важная информация</h2>
+            <ul>
+                <li><strong>Длительность занятия:</strong> 45 минут (1 урок)</li>
+                <li><strong>Формат:</strong> индивидуально или с классом</li>
+                <li><strong>Стоимость:</strong> по договорённости</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Модальное окно записи -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>📝 Запись на занятие</h2>
+            <p id="bookingInfo"></p>
+            <form id="bookingForm" class="contact-form">
+                <div class="form-group">
+                    <label for="parentName">ФИО родителя:*</label>
+                    <input type="text" id="parentName" name="parentName" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentName">ФИО ученика:*</label>
+                    <input type="text" id="studentName" name="studentName" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentClass">Класс:*</label>
+                    <select id="studentClass" name="studentClass" required>
+                        <option value="">Выберите класс</option>
+                        <option value="5">5 класс</option>
+                        <option value="6">6 класс</option>
+                        <option value="7">7 класс</option>
+                        <option value="8">8 класс</option>
+                        <option value="9">9 класс</option>
+                        <option value="10">10 класс</option>
+                        <option value="11">11 класс</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон:*</label>
+                    <input type="tel" id="phone" name="phone" required 
+                           placeholder="+7 (___) ___-__-__">
+                </div>
+                <div class="form-group">
+                    <label for="comment">Комментарий:</label>
+                    <textarea id="comment" name="comment" rows="3" 
+                              placeholder="Цели занятий, пожелания..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Записаться</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026, English with Ms. Kalmykova | МБОУ Базковская СОШ</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

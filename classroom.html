@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Классное руководство — English with Ms. Kalmykova</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="top">
+        <svg width="60" height="60" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="48" fill="#3498db"/>
+            <text x="50" y="62" font-family="Arial" font-size="40" 
+                  fill="white" text-anchor="middle" font-weight="bold">En</text>
+        </svg>
+        <h1>Классное руководство</h1>
+        <p class="subtitle">МБОУ "Базковская СОШ"</p>
+        <p class="author">Калмыкова Ольга Николаевна</p>
+    </header>
+
+    <nav>
+        <a href="index.html">🏠 Главная</a>
+        <a href="lessons.html">📚 Уроки</a>
+        <a href="grammar.html">✏️ Грамматика</a>
+        <a href="vocabulary.html">📖 Лексика</a>
+        <a href="schedule.html">📅 Расписание</a>
+        <a href="classroom.html" class="active">👨‍🏫 Классное руководство</a>
+        <a href="contacts.html">📞 Контакты</a>
+    </nav>
+
+    <main id="main-content">
+        <!-- Расписание уроков класса -->
+        <section class="schedule-section">
+            <h2>📅 Расписание уроков 9В</h2>
+            <p>Актуальное расписание занятий и кабинетов</p>
+
+            <div class="schedule-wrapper">
+                <table class="schedule-table" id="classSchedule">
+                    <thead>
+                        <!-- Верхний уровень заголовков -->
+                        <tr>
+                            <th rowspan="2" class="time-col">№ урока</th>
+                            <th colspan="2" class="day-header">Понедельник</th>
+                            <th colspan="2" class="day-header">Вторник</th>
+                            <th colspan="2" class="day-header">Среда</th>
+                            <th colspan="2" class="day-header">Четверг</th>
+                            <th colspan="2" class="day-header">Пятница</th>
+                        </tr>
+                        <!-- Нижний уровень заголовков -->
+                        <tr>
+                            <th class="sub-header">Предмет</th>
+                            <th class="cabinet-header">Каб.</th>
+                            <th class="sub-header">Предмет</th>
+                            <th class="cabinet-header">Каб.</th>
+                            <th class="sub-header">Предмет</th>
+                            <th class="cabinet-header">Каб.</th>
+                            <th class="sub-header">Предмет</th>
+                            <th class="cabinet-header">Каб.</th>
+                            <th class="sub-header">Предмет</th>
+                            <th class="cabinet-header">Каб.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Нулевой урок -->
+                        <tr>
+                            <td class="time-col">0</td>
+                            <td></td>
+                            <td></td>
+                            <td>ВД Русский язык</td>
+                            <td>212</td>
+                            <td>Кл. час (8:30)</td>
+                            <td>МАШ</td>
+                            <td>Кружок</td>
+                            <td>МАШ</td>
+                            <td>ВД Математика</td>
+                            <td>МАШ</td>
+                        </tr>
+                        <!-- 1 урок -->
+                        <tr>
+                            <td class="time-col">1</td>
+                            <td>Разговоры о важном</td>
+                            <td>МАШ</td>
+                            <td>Физ-ра</td>
+                            <td>С</td>
+                            <td>Физика</td>
+                            <td>204</td>
+                            <td>Россия мои горизонты</td>
+                            <td>МАШ</td>
+                            <td>Ин. яз.</td>
+                            <td>208</td>
+                        </tr>
+                        <!-- 2 урок -->
+                        <tr>
+                            <td class="time-col">2</td>
+                            <td>История</td>
+                            <td>209</td>
+                            <td>Алгебра</td>
+                            <td>211</td>
+                            <td>Ин. яз.</td>
+                            <td>208</td>
+                            <td>Литература</td>
+                            <td>206</td>
+                            <td>История</td>
+                            <td>209</td>
+                        </tr>
+                        <!-- 3 урок -->
+                        <tr>
+                            <td class="time-col">3</td>
+                            <td>Проект</td>
+                            <td>210</td>
+                            <td>Химия</td>
+                            <td>206</td>
+                            <td>Алгебра</td>
+                            <td>216</td>
+                            <td>Геометрия</td>
+                            <td>ОБЖ</td>
+                            <td>Физика</td>
+                            <td>204</td>
+                        </tr>
+                        <!-- 4 урок -->
+                        <tr>
+                            <td class="time-col">4</td>
+                            <td>Геометрия</td>
+                            <td>209</td>
+                            <td>Биология</td>
+                            <td>207</td>
+                            <td>Статистика</td>
+                            <td>ОБЖ</td>
+                            <td>География</td>
+                            <td>216</td>
+                            <td>ОБЗР</td>
+                            <td>ОБЖ</td>
+                        </tr>
+                        <!-- 5 урок -->
+                        <tr>
+                            <td class="time-col">5</td>
+                            <td>Русский язык</td>
+                            <td>202</td>
+                            <td>География</td>
+                            <td>216</td>
+                            <td>Литература</td>
+                            <td>209</td>
+                            <td>Русский язык</td>
+                            <td>202</td>
+                            <td>Русский язык</td>
+                            <td>211</td>
+                        </tr>
+                        <!-- 6 урок -->
+                        <tr>
+                            <td class="time-col">6</td>
+                            <td>Ин. яз.</td>
+                            <td>208</td>
+                            <td>Информатика</td>
+                            <td>202</td>
+                            <td>Литература</td>
+                            <td>212</td>
+                            <td>Физ-ра</td>
+                            <td>Р</td>
+                            <td>Химия</td>
+                            <td>206</td>
+                        </tr>
+                        <!-- 7 урок -->
+                        <tr>
+                            <td class="time-col">7</td>
+                            <td>Физика</td>
+                            <td>204</td>
+                            <td>Технология</td>
+                            <td>Т/Б</td>
+                            <td>Обществознание</td>
+                            <td>209</td>
+                            <td>Биология</td>
+                            <td>207</td>
+                            <td>ВД</td>
+                            <td></td>
+                        </tr>
+                        <!-- 8 урок (только понедельник) -->
+                        <tr>
+                            <td class="time-col">8</td>
+                            <td>Алгебра</td>
+                            <td>202</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <!-- Темы классных часов -->
+        <section class="classroom-topics">
+            <h2>📚 Темы классных часов</h2>
+            <p>План проведения классных часов на учебный год</p>
+            <div class="topics-grid">
+                <div class="topic-card">
+                    <div class="topic-number">1</div>
+                    <h3>День знаний</h3>
+                    <p class="topic-date">1 сентября 2026</p>
+                    <p class="topic-description">
+                        Торжественная линейка, вводный инструктаж по охране жизни и здоровья детей,
+                        классный час «Жить здорово! Профилактика употребления ПАВ».
+                    </p>
+
+                    <!-- Прикреплённые файлы для скачивания -->
+                    <div class="attachments">
+                        <h4>📎 Материалы для скачивания:</h4>
+
+                        <a href="files/kl_chas_pav.docx" download class="file-link">
+                            📄 Классный час «Жить здорово! Профилактика ПАВ» (DOCX)
+                        </a>
+
+                        <a href="files/instrukтаж_1_sentyabrya.docx" download class="file-link">
+                            📝 Вводный инструктаж по охране жизни и здоровья (DOCX)
+                        </a>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-number">3</div>
+                    <h3>День народного единства</h3>
+                    <p class="topic-date">4 ноября</p>
+                    <p class="topic-description">Патриотическое воспитание, история праздника</p>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-number">4</div>
+                    <h3></h3>
+                    <p class="topic-date">3 декабря</p>
+                    <p class="topic-description">День неизвестного солдата; Праздник осени 5 класс</p>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-number">5</div>
+                    <h3>День защитника Отечества</h3>
+                    <p class="topic-date">2 Февраля</p>
+                    <p class="topic-description">Сталинградская битва; Пирогов Николай Иванович; Я убит подо Ржевом</p>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-number">6</div>
+                    <h3>Весенние каникулы: здоровье</h3>
+                    <p class="topic-date">Март</p>
+                    <p class="topic-description">Здоровый образ жизни, профилактика заболеваний</p>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-number">7</div>
+                    <h3>День Победы</h3>
+                    <p class="topic-date">9 мая</p>
+                    <p class="topic-description">Память о героях войны, семейные истории</p>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-number">8</div>
+                    <h3>Итоги учебного года</h3>
+                    <p class="topic-date">Май</p>
+                    <p class="topic-description">Подведение итогов года, планы на лето</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Видео классных часов -->
+        <section class="classroom-videos">
+            <h2>🎬 Видео классных часов и бесед</h2>
+            <p>Записи проведенных классных часов и воспитательных бесед</p>
+
+            <div class="videos-grid">
+                <div class="video-card">
+                    <div class="video-placeholder">
+                        <span class="video-icon">🎥</span>
+                        <p>Видео будет добавлено</p>
+                    </div>
+                    <h3>Первый классный час</h3>
+                    <p class="video-date">1 сентября 2026</p>
+                    <p class="video-description">Знакомство с правилами класса, выбор старосты</p>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-placeholder">
+                        <span class="video-icon">🎥</span>
+                        <p>Видео будет добавлено</p>
+                    </div>
+                    <h3>Беседа о безопасности</h3>
+                    <p class="video-date">Октябрь 2026</p>
+                    <p class="video-description">Правила дорожного движения, безопасность в интернете</p>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-placeholder">
+                        <span class="video-icon">🎥</span>
+                        <p>Видео будет добавлено</p>
+                    </div>
+                    <h3>Подготовка к ОГЭ</h3>
+                    <p class="video-date">Ноябрь 2026</p>
+                    <p class="video-description">Как правильно готовиться к экзаменам, тайм-менеджмент</p>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-placeholder">
+                        <span class="video-icon">🎥</span>
+                        <p>Видео будет добавлено</p>
+                    </div>
+                    <h3>Профилактика буллинга</h3>
+                    <p class="video-date">Декабрь 2026</p>
+                    <p class="video-description">Дружный коллектив, уважение друг к другу</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Кружки и секции -->
+        <section class="classroom-clubs">
+            <h2>🎨 Кружки и секции</h2>
+            <p>Дополнительное образование и внеурочная деятельность</p>
+
+            <div class="clubs-grid">
+                <div class="club-card">
+                    <div class="club-icon">🎭</div>
+                    <h3>Театральная студия</h3>
+                    <p class="club-schedule">Понедельник, 15:00-16:30</p>
+                    <p class="club-description">Актерское мастерство, сценическая речь, подготовка к школьным спектаклям</p>
+                    <a href="#" class="club-link">Подробнее →</a>
+                </div>
+
+                <div class="club-card">
+                    <div class="club-icon">🎨</div>
+                    <h3>Изостудия</h3>
+                    <p class="club-schedule">Вторник, 14:00-15:30</p>
+                    <p class="club-description">Рисование, живопись, участие в выставках и конкурсах</p>
+                    <a href="#" class="club-link">Подробнее →</a>
+                </div>
+
+                <div class="club-card">
+                    <div class="club-icon">⚽</div>
+                    <h3>Футбольная секция</h3>
+                    <p class="club-schedule">Среда, 16:00-17:30</p>
+                    <p class="club-description">Физическое развитие, командная игра, участие в соревнованиях</p>
+                    <a href="#" class="club-link">Подробнее →</a>
+                </div>
+
+                <div class="club-card">
+                    <div class="club-icon">🔬</div>
+                    <h3>Научный кружок</h3>
+                    <p class="club-schedule">Четверг, 15:00-16:30</p>
+                    <p class="club-description">Опыты, эксперименты, подготовка к олимпиадам по естественным наукам</p>
+                    <a href="#" class="club-link">Подробнее →</a>
+                </div>
+
+                <div class="club-card">
+                    <div class="club-icon">📚</div>
+                    <h3>Литературный клуб</h3>
+                    <p class="club-schedule">Пятница, 14:00-15:30</p>
+                    <p class="club-description">Чтение, обсуждение книг, развитие речи и творческого мышления</p>
+                    <a href="#" class="club-link">Подробнее →</a>
+                </div>
+
+                <div class="club-card">
+                    <div class="club-icon">🎵</div>
+                    <h3>Хоровая студия</h3>
+                    <p class="club-schedule">Суббота, 11:00-12:30</p>
+                    <p class="club-description">Вокал, хоровое пение, выступления на школьных мероприятиях</p>
+                    <a href="#" class="club-link">Подробнее →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026, English with Ms. Kalmykova | МБОУ Базковская СОШ</p>
+        <a href="#top">↑ Наверх</a>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

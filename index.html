@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English with Ms. Kalmykova</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="top">
+        <!-- SVG-логотип (ЛР №11) -->
+        <svg width="60" height="60" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="48" fill="#3498db"/>
+            <text x="50" y="62" font-family="Arial" font-size="40" 
+                  fill="white" text-anchor="middle" font-weight="bold">En</text>
+        </svg>
+        <h1>English with Ms. Kalmykova</h1>
+        <p class="subtitle">Сайт учителя английского языка МБОУ Базковская СОШ</p>
+        <p class="author">Калмыкова Ольга Николаевна</p>
+    </header>
+
+    <nav>
+        <a href="index.html" class="active">🏠 Главная</a>
+        <a href="lessons.html">📚 Уроки</a>
+        <a href="grammar.html">✏️ Грамматика</a>
+        <a href="vocabulary.html">📖 Лексика</a>
+        <a href="schedule.html">📅 Расписание</a>
+        <a href="classroom.html">👨‍🏫 Классное руководство</a>
+        <a href="contacts.html">📞 Контакты</a>
+    </nav>
+
+    <main id="main-content">
+        <!-- Приветствие (ЛР №2) -->
+        <section class="welcome">
+            <h2>Welcome! Добро пожаловать!</h2>
+            <p>Здесь вы найдёте <strong>полезные материалы</strong> для изучения английского языка: 
+               уроки, грамматику, лексику с <em>аудио произношением</em>, и многое другое.</p>
+        </section>
+
+        <!-- Секция школьных новостей -->
+        <section class="vk-section">
+            <h2>📢 Школьные новости</h2>
+            <p>Следите за анонсами и новыми материалами в нашем сообществе ВКонтакте!</p>
+            
+            <!-- Контейнер для виджета -->
+            <div class="vk-widget-wrapper" id="vkWidgetContainer">
+                <div id="vk_groups"></div>
+            </div>
+            
+
+        </section>
+        <!-- Ссылки на ресурсы (ЛР №4) -->
+        <section>
+            <h2>🔗 Полезные ресурсы</h2>
+            <ul>
+                <li><a href="https://dictionary.cambridge.org" target="_blank">Cambridge Dictionary</a></li>
+                <li><a href="lessons.html#grammar">Перейти к грамматике</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026, English with Ms. Kalmykova | МБОУ Базковская СОШ</p>
+        <a href="#top">↑ Наверх</a>
+    </footer>
+
+    <!-- Скрипты ВК (перед </body>) -->
+    <script type="text/javascript" src="https://vk.com/js/api/openapi.js?169"></script>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function() {
+            if (typeof VK !== 'undefined') {
+                // Инициализация виджета СООБЩЕСТВА (не Wall!)
+                try {
+                    VK.Widgets.Group("vk_groups", {
+                        mode: 2,           // 3 = новости и фото
+                        wide: 1,           // широкий формат
+                        width: "400",     // на всю ширину
+                        height: "500",     // высота в пикселях
+                        color1: 'FFFFFF',
+                        color2: '2C3E50',
+                        color3: '3498DB'
+                    }, 217069831);  // ← ID БЕЗ минуса для Group!
+                } catch(e) {
+                    console.log("Ошибка загрузки виджета ВК:", e);
+                }
+            }
+            
+
+        });
+    </script>
+</body>
+</html>
