@@ -345,8 +345,8 @@ function initSchedule() {
     const schedule = {
         0: { // Понедельник
             0: { class: 'ВД', topic: 'Разговоры о важном' },
-            1: { class: 'Герасимов', topic: 'Надомник' },
-            2: { class: 'Герасимов', topic: 'Надомник' },
+            1: { class: 'Данил Г.', topic: 'Надомник' },
+            2: { class: 'Данил Г.', topic: 'Надомник' },
             4: { class: '8А', topic: '' },
             5: { class: '10', topic: '' },
             6: { class: '6В', topic: '' },
@@ -367,8 +367,8 @@ function initSchedule() {
             3: { class: '6Б', topic: '' },
             4: { class: '7Б', topic: '' },
             5: { class: '10', topic: '' },
-            6: { class: 'Ломакина', topic: 'Надомник' },
-            7: { class: 'Ломакина', topic: 'Надомник' }
+            6: { class: 'Милана Л.', topic: 'Надомник' },
+            7: { class: 'Милана Л.', topic: 'Надомник' }
         },
         3: { // Четверг
             0: { class: 'ВД', topic: 'Кружок' },
@@ -384,8 +384,8 @@ function initSchedule() {
             1: { class: '6А', topic: '' },
             3: { class: '3А', topic: '' },
             4: { class: '6В', topic: '' },
-            6: { class: 'Бедлинский', topic: 'Надомник' },
-            7: { class: 'Бедлинский', topic: 'Надомник' }
+            6: { class: 'Иван Б.', topic: 'Надомник' },
+            7: { class: 'Иван Б.', topic: 'Надомник' }
         }
     };
 
